@@ -55,8 +55,11 @@ const RESTAURANT = {
 ///////
 app.get('/', (req, res) => {
   res.render('home.ejs',{
+    RESTAURANT:RESTAURANT
+
 
   });
+  
 });
 //home page : Displays key details of the bistro - name, address, and contact info.
 
