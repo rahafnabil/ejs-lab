@@ -61,6 +61,14 @@ app.get('/', (req, res) => {
   });
   
 });
+app.get('/menu', (req, res) => {
+  res.render('menu.ejs',{
+    RestaurantMenu:RESTAURANT.menu
+
+
+  });
+  
+});
 //home page : Displays key details of the bistro - name, address, and contact info.
 
 //nav bar : Includes links to various sections of the site.
