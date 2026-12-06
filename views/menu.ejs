@@ -8,14 +8,15 @@
 <body>
     <%- include('./partials/nav') %>
     <h1>Full Menu</h1>
+    
     <%RestaurantMenu.forEach((element,index)=>{%>
         <h3><%=element.name%></h3>
         <ul>
             <li><%=element.details%></li>
             <li><%=element.rating%>/5 rating</li>
             <li><%=element.price%>BHD</li>
-        </ul>
-
+           </ul>
+       
     <%})%>
 </body>
 </html>

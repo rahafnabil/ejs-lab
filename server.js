@@ -52,6 +52,7 @@ const RESTAURANT = {
     }
   ]
 }
+
 ///////
 app.get('/', (req, res) => {
   res.render('home.ejs',{
@@ -69,14 +70,22 @@ app.get('/menu', (req, res) => {
   });
   
 });
-//home page : Displays key details of the bistro - name, address, and contact info.
+app.get('/menu/:category', (req, res) => {
+    const chosen=req.params.category
+    let menuItems=RESTAURANT.menu.filter((dish)=>{
+            return dish.category===chosen
+        })
+    console.log(chosen)
+    res.render('category.ejs',{
 
-//nav bar : Includes links to various sections of the site.
+        RestaurantMenu:menuItems,
+        categoryChosen:chosen
 
+    });
 
-//menu page : Showcases the menu, sorted into mains, desserts, and sides.
+  
+});
 
-//catgory page : Generates pages for each menu type, using route parameters for content rendering.
 
 
 app.listen(3000);
